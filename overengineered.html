@@ -15,20 +15,39 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 .logo{font:28px "Russo One",Impact,sans-serif;letter-spacing:1px}
 .logo b{color:var(--acc);font-weight:400;text-decoration:underline wavy var(--warn) 2px;text-underline-offset:6px}
 .tag{font-size:13px;opacity:.75;text-align:right}
+.loop{flex:1;text-align:center;font:19px "Russo One",Impact,sans-serif;letter-spacing:1px}.loop b{font-weight:400;opacity:.5;margin:0 4px}
 #main{display:flex;gap:10px;align-items:stretch}
-#pal{width:136px;flex:none;background:var(--hud);color:#e8f0fa;border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+#pal{width:196px;flex:none;background:var(--hud);color:#e8f0fa;border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
 #pal h3{margin:0 0 2px;font:14px "Russo One",sans-serif;color:var(--acc)}
 .tool,.btn{display:flex;align-items:center;gap:8px;background:var(--hud2);color:#e8f0fa;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
 .tool i{font-style:normal;width:20px;text-align:center;font-size:17px}
 .tool.on{outline:2px solid var(--acc);background:#244466}
-.tool:hover,.btn:hover{border-color:var(--acc)}
+.tool:hover,.btn:hover,.q:hover{border-color:var(--acc)}
+.row{display:flex;gap:4px}.row .tool{flex:1;min-width:0}
+.q{flex:none;width:30px;background:var(--hud2);color:var(--warn);border:1px solid var(--line);border-radius:6px;font:bold 15px system-ui,sans-serif;cursor:pointer}
+#help,#pre{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(10,17,26,.78);padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#help[hidden],#pre[hidden]{display:none}
+#hbox,#pbox{background:var(--hud);color:#e8f0fa;border:2px solid var(--line);border-radius:10px;padding:16px;max-width:560px;width:100%;text-align:center}
+#hbox h2{margin:0 0 8px;font:22px "Russo One",Impact,sans-serif;color:var(--acc)}
+#dc{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+#hd{margin:10px 0;font-size:14px}
+#pbox{max-height:85vh;overflow:auto;text-align:left}#pbox h2{margin:0 0 6px;font:22px "Russo One",Impact,sans-serif;color:var(--acc)}
+.ph{margin:12px 0 4px;color:var(--warn);font-size:13px}.pr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.pr span{flex:1;font-size:13px}.pr .btn{padding:4px 10px}
+#toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(20,32,48,.95);color:#e8f0fa;border:1px solid var(--acc);border-radius:20px;padding:6px 14px;font-size:13px;pointer-events:none;max-width:90%;text-align:center}#toast[hidden]{display:none}
+#rank{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--hud);color:#e8f0fa;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+#rn{font:15px "Russo One",Impact,sans-serif;color:var(--warn)}
+#rbar{flex:1;min-width:140px;height:14px;background:#0b1522;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+#rf{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--good));transition:width .6s}
+#rs{font-size:13px}
+#rr{padding:4px 8px;font-size:12px;opacity:.75}
+.tool.lock,.btn.lock{opacity:.6}.nm{flex:1;white-space:nowrap}.tool{gap:6px;padding:8px}.kb{font-size:11px;opacity:.9;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:#0b1522}.lk{font-size:12px}
 .tool:focus-visible,.btn:focus-visible{outline:2px solid var(--warn)}
 #stage{position:relative;flex:1;min-width:0}
 canvas{width:100%;height:auto;display:block;border-radius:8px;border:2px solid var(--line);touch-action:none;cursor:crosshair;background:#6aa6d6}
 #goal{position:absolute;top:10px;left:10px;max-width:42%;background:rgba(20,32,48,.92);color:#e8f0fa;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px}
 #goal b{color:var(--acc)}
 #msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,17,26,.6);border-radius:8px}
-#msg[hidden]{display:none}
+[hidden]{display:none!important}
 #box{background:var(--hud);color:#e8f0fa;border:2px solid var(--line);border-radius:10px;padding:20px 26px;text-align:center;max-width:90%}
 #mt{font:34px "Russo One",Impact,sans-serif;margin:0 0 6px}
 #md{margin:0 0 14px}
@@ -41,42 +60,49 @@ canvas{width:100%;height:auto;display:block;border-radius:8px;border:2px solid v
 #lvls .btn.on{outline:2px solid var(--acc)}
 #lname{font-size:13px;min-width:140px;text-align:right}
 footer{margin-top:12px;text-align:center;font:18px "Russo One",Impact,sans-serif;letter-spacing:1px}
-@media (max-width:720px){#main{flex-direction:column}#pal{width:auto;flex-direction:row;flex-wrap:wrap}#pal h3{width:100%}.tool{flex:1 1 30%}#goal{max-width:60%;font-size:11px}#lname{text-align:left}}
+@media (max-width:720px){#main{flex-direction:column}#pal{width:auto;flex-direction:row;flex-wrap:wrap}#pal h3{width:100%}.row{flex:1 1 45%}#goal{max-width:60%;font-size:11px}#lname{text-align:left}}
 </style></head>
 <body><div id="app">
 <header>
   <div class="logo">&#9881; OVER<b>ENGINEERED</b></div>
+  <div class="loop">Build<b>&rarr;</b>Test<b>&rarr;</b>Fail<b>&rarr;</b>Improve</div>
   <div class="tag">Why solve it simply<br>when you can overengineer it?</div>
 </header>
+<div id="rank"><span id="rn"></span><div id="rbar" role="progressbar" aria-label="Progress to next player level"><div id="rf"></div></div><span id="rs"></span><button class="btn" id="rr" title="Erase saved progress">Reset progress</button></div>
 <div id="main">
   <div id="pal"><h3>Components</h3></div>
   <div id="stage">
     <canvas id="c" width="960" height="540"></canvas>
+    <div id="toast" hidden></div>
     <div id="goal"><b>Goal:</b> <span id="gt"></span></div>
     <div id="msg" hidden><div id="box"><h2 id="mt"></h2><p id="md"></p>
       <button class="btn go" id="again">Try again</button><button class="btn" id="next">Next level</button></div></div>
   </div>
 </div>
 <div id="bar">
-  <button class="btn go" id="run" title="Space">&#9654; Run</button>
-  <button class="btn" id="rst">&#8635; Reset</button>
-  <button class="btn" id="clr">&#10005; Clear parts</button>
-  <button class="btn" id="rot" title="R">Rotate</button>
-  <button class="btn" id="flip" title="F">Flip</button>
+  <button class="btn go" id="run" title="Space">&#9654; Run (Space)</button>
+  <button class="btn" id="rst">&#8635; Reset (X)</button>
+  <button class="btn" id="clr">&#10005; Clear parts (Del)</button>
+  <button class="btn" id="save">Save preset (S)</button><button class="btn" id="pbtn">Presets (P)</button>
+  <button class="btn" id="rot" title="R">Rotate (R)</button>
+  <button class="btn" id="flip" title="F">Flip (F)</button>
+  <button class="btn" id="mute">Sound: on (M)</button>
   <span id="hint"></span><span id="stat"></span>
   <div id="lvls"></div><span id="lname"></span>
 </div>
-<footer>Build &rarr; Test &rarr; Fail &rarr; Improve</footer>
+
+<div id="help" hidden><div id="hbox"><h2 id="ht"></h2><canvas id="dc" width="960" height="540"></canvas><p id="hd"></p><button class="btn go" id="hclose" style="margin:0 auto">Got it</button></div></div>
 </div>
+<div id="pre" hidden><div id="pbox"><h2>Saved presets</h2><p style="font-size:13px;opacity:.8;margin:0 0 6px">Loading a preset replaces your current parts. Parts loaded from a preset do not earn progression points.</p><div id="plist"></div><button class="btn go" id="pclose" style="margin:12px auto 0">Close</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
 const {Engine,Bodies,Body,Composite,Constraint,Events,Query}=Matter;
 const W=960,H=540,G=20,R=12,STEP=Math.PI/12,TAU=Math.PI*2;
-const cv=document.getElementById('c'),cx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const cv=document.getElementById('c'),$=id=>document.getElementById(id);let cx=cv.getContext('2d');const mcx=cx;
 const PT={ramp:{n:'Ramp',i:'\u2571',p:10,a:STEP},gear:{n:'Gear',i:'\u2699',p:50,a:0},lever:{n:'Lever',i:'\u2696',p:30,a:0},
-  conveyor:{n:'Conveyor',i:'\u25AD',p:40,a:0},motor:{n:'Motor',i:'\u26A1',p:75,a:0},elevator:{n:'Elevator',i:'\u21D5',p:60,a:0}};
+  conveyor:{n:'Conveyor',i:'\u25AD',p:40,a:0},motor:{n:'Motor',i:'\u26A1',p:75,a:0},elevator:{n:'Elevator',i:'\u21D5',p:60,a:0},erase:{n:'Remove',i:'\u2716',p:0,a:0}};
 const LV=[
- {n:'Level 1 - Hello World',t:'Get the ball into the bucket.',b:[70,158],ter:[[0,170,170,370],[0,480,960,60],[690,400,24,80]],g:[820,480]},
+ {n:'Level 1 - Hello World',t:'Get the ball into the bucket.',b:[70,158],ter:[[0,170,170,370],[0,480,960,60],[690,430,24,50]],g:[820,480]},
  {n:'Level 2 - Going Up',t:'The bucket is up high. Lift the ball.',b:[70,308],ter:[[0,320,170,220],[0,480,960,60],[760,180,200,360]],g:[870,180]},
  {n:'Level 3 - Test',t:'Squeeze the ball under the wall.',b:[70,118],ter:[[0,130,170,410],[0,480,960,60],[540,0,40,270],[330,430,630,110]],g:[880,430]},
  {n:'Level 4 - Elevator Pitch',t:'New part: Elevator. It lifts the ball, then tips it out.',b:[70,368],ter:[[0,380,170,160],[0,480,960,60],[700,330,260,210]],g:[860,330]},
@@ -87,6 +113,25 @@ const LV=[
  {n:'Level 9 - Needlessly Complex',t:'Two lifts. One tiny ball.',b:[70,98],ter:[[0,110,170,430],[0,480,960,60],[260,0,30,300],[520,330,180,150],[700,260,260,280]],g:[860,260]},
  {n:'Level 10 - Final Exam',t:'Everything you have learned.',b:[70,88],ter:[[0,100,170,440],[0,480,960,60],[240,0,30,340],[400,380,100,100],[580,0,30,260],[560,330,220,210],[780,180,180,360]],g:[880,180]}];
 const FAILS=['Build, test, fail, improve. You are on step three.','More gears. The answer is always more gears.','Have you tried adding a motor?','Physics disagrees with your plan.','That ball had so much potential.'];
+// ---------- sound (synthesized with Web Audio, no files) ----------
+let AC=null,muted=false,lastHit=0,trail=[];
+function snd(f,d,type,v,slide){if(muted||mode==='demo')return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const seq=(a,gap)=>a.forEach((f,i)=>setTimeout(()=>snd(f,.2,'triangle',.14),i*gap));
+const HF={ramp:600,gear:900,lever:350,conveyor:450,motor:200,elevator:520};
+// ---------- progression: total score -> player level -> unlocked parts ----------
+const UNL=['ramp','conveyor','gear','lever','motor','elevator'];
+const RANKS=[[0,'Napkin Sketcher'],[60,'Duct Tape Apprentice'],[200,'Gear Hoarder'],[400,'Senior Gadget Wrangler'],[700,'Rube Goldberg Disciple'],[1100,'Chief Overengineering Officer']];
+let best={};try{best=JSON.parse(localStorage.getItem('ovr_best')||'{}')}catch(e){}
+const total=()=>Object.values(best).reduce((a,b)=>a+b,0);
+const rankOf=t=>{let r=0;RANKS.forEach((x,i)=>{if(t>=x[0])r=i});return r};
+const unlocked=k=>UNL.indexOf(k)<=rankOf(total());
+const levelOpen=i=>{for(let j=0;j<i;j++)if(best[j]===undefined)return false;return true};
+function renderLevels(){document.querySelectorAll('#lvls .btn[data-i]').forEach(b=>{const i=+b.dataset.i,ok=levelOpen(i);b.classList.toggle('lock',!ok);b.textContent=(ok?'':'\uD83D\uDD12')+'L'+(i+1);b.title=ok?LV[i].n:'Locked: beat level '+i+' first'})}
+function renderRank(){const t=total(),r=rankOf(t),nx=RANKS[r+1],lo=RANKS[r][0];
+  $('rn').textContent=`Player Level ${r+1}: ${RANKS[r][1]}`;
+  $('rs').textContent=`Total score ${t}`+(nx?` | next player level at ${nx[0]} (unlocks ${PT[UNL[r+1]].n})`:' | MAX PLAYER LEVEL');
+  $('rf').style.width=(nx?Math.min(100,(t-lo)/(nx[0]-lo)*100):100)+'%';
+  document.querySelectorAll('.tool').forEach(b=>{const u=unlocked(b.dataset.k);b.classList.toggle('lock',!u);b.querySelector('i').textContent=u?PT[b.dataset.k].i:'\uD83D\uDD12'});renderLevels()}
 let lv=0,store=LV.map(()=>[]),parts=store[0],tool=null,ang=0,mouse=null,mode='edit',eng,ball,objs=[],T=0,inGoal=0,still=0,acc=0,last=0;
 
 // ---------- physics ----------
@@ -97,29 +142,30 @@ function build(){
   eng=Engine.create();const add=b=>Composite.add(eng.world,b),L=LV[lv],f=Bodies.rectangle;
   L.ter.forEach(([x,y,w,h])=>add(f(x+w/2,y+h/2,w,h,{isStatic:true,friction:.3})));
   add(cup(L.g[0],L.g[1],32,42));
-  ball=Bodies.circle(L.b[0],L.b[1],R,{restitution:.3,friction:.03,frictionAir:.0005,density:.002,collisionFilter:{category:2}});add(ball);
+  ball=Bodies.circle(L.b[0],L.b[1],R,{restitution:.3,friction:0,frictionStatic:0,frictionAir:.0005,density:.002,collisionFilter:{category:2}});add(ball);
   objs=parts.map(p=>{const o={p,d:[Math.cos(p.a),Math.sin(p.a)]},ng={collisionFilter:{group:-1}};
     if(p.type==='ramp'){o.b=f(p.x,p.y,120,12,{isStatic:true,angle:p.a,friction:.05});add(o.b)}
     else if(p.type==='conveyor'){o.b=f(p.x,p.y,130,12,{isStatic:true,angle:p.a,friction:.6});add(o.b)}
-    else if(p.type==='elevator'){o.dir=Math.cos(p.a)>=0?1:-1;o.b=f(p.x,p.y,70,10,{density:.05,friction:.2,frictionAir:0,collisionFilter:{category:4,mask:2}});add(o.b)}
+    else if(p.type==='elevator'){o.dir=Math.cos(p.a)>=0?1:-1;o.b=Bodies.fromVertices(p.x,p.y,[[{x:-45,y:5},{x:-35,y:-5},{x:35,y:-5},{x:45,y:5}]],{density:.05,friction:.2,frictionAir:0,collisionFilter:{category:4,mask:2}});Body.setPosition(o.b,{x:p.x,y:p.y+5});add(o.b)}
     else if(p.type==='gear'){const s={density:.02},pr=[0,1,2].map(k=>f(p.x,p.y,68,9,{...s,angle:k*Math.PI/3}));pr.push(Bodies.circle(p.x,p.y,10,s));
       o.b=Body.create({parts:pr,frictionAir:0,friction:.6});o.dir=Math.cos(p.a)>=0?1:-1;add(o.b);pin(add,o.b,p.x,p.y)}
     else if(p.type==='lever'){o.b=f(p.x,p.y,130,10,{angle:p.a,density:.004,frictionAir:.02,friction:.3});add(o.b);pin(add,o.b,p.x,p.y)}
     else if(p.type==='motor'){o.h=f(p.x-o.d[0]*4,p.y-o.d[1]*4,36,36,{isStatic:true,angle:p.a,...ng});add(o.h);
       o.b=f(p.x+o.d[0]*31,p.y+o.d[1]*31,34,14,{angle:p.a,density:.03,frictionAir:0,...ng});add(o.b)}
     return o});
-  objs.forEach(o=>{o.b.pid=o;if(o.h)o.h.pid=o});Events.on(eng,'collisionStart',e=>e.pairs.forEach(pr=>{const a=pr.bodyA.parent,b=pr.bodyB.parent,t=a===ball?b:b===ball?a:null;if(t&&t.pid){t.pid.hit=true;if(t.pid.t0==null)t.pid.t0=T}}));Events.on(eng,'beforeUpdate',tick);T=0;inGoal=0;still=0;acc=0;
+  objs.forEach(o=>{o.b.pid=o;if(o.h)o.h.pid=o});Events.on(eng,'collisionStart',e=>e.pairs.forEach(pr=>{const a=pr.bodyA.parent,b=pr.bodyB.parent,t=a===ball?b:b===ball?a:null;if(t&&t.pid){const o=t.pid,nw=!o.hit;o.hit=true;if(o.t0==null)o.t0=T;const nn=performance.now();if(nn-lastHit>70){lastHit=nn;snd(HF[o.p.type],.09,'triangle',.1)}if(nw)setTimeout(()=>snd(988,.12,'sine',.1),60)}}));Events.on(eng,'beforeUpdate',tick);T=0;inGoal=0;still=0;acc=0;trail=[];
 }
 function tick(){T+=1/60;const g=eng.gravity;
+  if(mode==='run'&&T<3&&ball.position.x<LV[lv].ter[0][2]+16&&ball.velocity.x<3)Body.setVelocity(ball,{x:3.2,y:ball.velocity.y});
   objs.forEach(o=>{const p=o.p,b=o.b;
     if(p.type==='gear')Body.setAngularVelocity(b,o.dir*.055);
     else if(p.type==='lever'){const r=b.angle-p.a;if(Math.abs(r)>.5){Body.setAngle(b,p.a+Math.sign(r)*.5);Body.setAngularVelocity(b,0)}}
     else if(p.type==='conveyor'){if(Query.collides(b,[ball]).length){const v=ball.velocity.x*o.d[0]+ball.velocity.y*o.d[1];
       if(v<3.2)Body.setVelocity(ball,{x:ball.velocity.x+o.d[0]*.3,y:ball.velocity.y+o.d[1]*.3})}}
-    else if(p.type==='elevator'){const sm=x=>x*x*(3-2*x),u=o.t0==null?0:(T-o.t0)/7,s=u<=.1?0:u<.5?sm((u-.1)/.4):u<.65?1:u<.9?1-sm((u-.65)/.25):0,tl=u>.56&&u<.65?.4*o.dir:0;
-      Body.setVelocity(b,{x:p.x-b.position.x,y:p.y-150*s-b.position.y});Body.setAngle(b,tl);Body.setAngularVelocity(b,0);b.force.y-=b.mass*g.y*g.scale;
-      if(!tl&&Query.collides(b,[ball]).length)Body.setVelocity(ball,{x:ball.velocity.x*.85,y:ball.velocity.y})}
-    else if(p.type==='motor'){const ph=(T%1.4)/1.4,e=ph<.1?40*ph/.1:40*(1-(ph-.1)/.9);
+    else if(p.type==='elevator'){const sm=x=>x*x*(3-2*x),u=o.t0==null?0:(T-o.t0)/7,s=u<=.1?0:u<.5?sm((u-.1)/.4):u<.65?1:u<.9?1-sm((u-.65)/.25):0,tl=u>.56&&u<.65?.4*o.dir:0;if(tl&&!o.tn){o.tn=1;snd(250,.25,'triangle',.12,-100)}
+      Body.setVelocity(b,{x:p.x-b.position.x,y:p.y+5-150*s-b.position.y});Body.setAngle(b,tl);Body.setAngularVelocity(b,0);b.force.y-=b.mass*g.y*g.scale;
+      if(!tl&&Math.abs(ball.position.x-b.position.x)<26&&Query.collides(b,[ball]).length)Body.setVelocity(ball,{x:ball.velocity.x*.85,y:ball.velocity.y})}
+    else if(p.type==='motor'){const ph=(T%1.4)/1.4,e=ph<.1?40*ph/.1:40*(1-(ph-.1)/.9);if(ph<.1&&!o.pn){o.pn=1;snd(160,.12,'sawtooth',.1,-60)}else if(ph>=.1)o.pn=0;
       Body.setVelocity(b,{x:p.x+o.d[0]*(31+e)-b.position.x,y:p.y+o.d[1]*(31+e)-b.position.y});
       Body.setAngle(b,p.a);Body.setAngularVelocity(b,0);b.force.y-=b.mass*g.y*g.scale}
   })}
@@ -127,35 +173,43 @@ function check(){const [gx,gy]=LV[lv].g,x=ball.position.x,y=ball.position.y;
   if(Math.abs(x-gx)<26&&y>gy-36&&y<gy-8){if(++inGoal>25)return end(true)}else inGoal=0;
   still=ball.speed<.06?still+1:0;
   if(y>H+60||x<-60||x>W+60||T>40||still>150)end(false)}
-const score=()=>objs.reduce((s,o)=>s+(o.hit?PT[o.p.type].p:0),0);
-function end(win){mode=win?'won':'failed';$('msg').hidden=false;
+const score=()=>objs.reduce((s,o)=>s+(o.hit&&!o.p.pre?PT[o.p.type].p:0),0);
+function end(win){mode=win?'won':'failed';if(win)seq([523,659,784,1047],110);else snd(300,.5,'sawtooth',.12,-220);$('msg').hidden=false;
   $('mt').textContent=win?'SUCCESS!':'FAILED';$('mt').style.color=win?'var(--good)':'var(--bad)';
-  const n=objs.filter(o=>o.hit).length;sync();
-  $('md').textContent=win?`Overengineering score: ${score()}. `+(n<=1?'A simple solution. Disgusting.':n<=4?'Respectable complexity.':'Magnificently unnecessary.'):FAILS[Math.random()*FAILS.length|0];
-  $('next').hidden=!(win&&lv<LV.length-1)}
+  const n=objs.filter(o=>o.hit&&!o.p.pre).length;sync();let up=win&&parts.some(p=>p.pre)?' Loaded preset parts do not score.':'';
+  if(win){const sc=score(),or=rankOf(total()),first=best[lv]===undefined;if(first||sc>best[lv]){best[lv]=sc;try{localStorage.setItem('ovr_best',JSON.stringify(best))}catch(e){}}
+    const nr=rankOf(total());renderRank();if(first&&lv<DL-1)up+=` Puzzle level ${lv+2} unlocked!`;if(nr>or){up+=` PLAYER LEVEL UP: ${RANKS[nr][1]}! Unlocked: ${PT[UNL[nr]].n}.`;setTimeout(()=>seq([659,784,988,1319],90),600)}}
+  $('md').textContent=win?`Overengineering score: ${score()}. `+(n<=1?'A simple solution. Disgusting.':n<=4?'Respectable complexity.':'Magnificently unnecessary.')+up:FAILS[Math.random()*FAILS.length|0];
+  $('next').hidden=!(win&&lv<DL-1)}
 
 // ---------- state / ui ----------
 function sync(){document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('on',b.dataset.k===tool));
-  $('stat').textContent=`Parts ${parts.length} | Touched ${objs.filter(o=>o.hit).length} | Score ${score()}`;
-  $('hint').textContent=tool?`Placing ${PT[tool].n}: click to place, R rotate, F flip, Esc to cancel.`:'No tool selected: click a part to remove it. Right-click also removes. Only parts the ball touches score.';
-  document.querySelectorAll('#lvls .btn').forEach((b,i)=>b.classList.toggle('on',i===lv))}
-function load(i){lv=i;parts=store[i];$('gt').textContent=LV[i].t;$('lname').textContent=LV[i].n;reset()}
+  $('stat').textContent=`Parts ${parts.length} | Touched ${objs.filter(o=>o.hit&&!o.p.pre).length} | Score ${score()}`;
+  $('hint').textContent=tool==='erase'?'Remove mode: click a part to delete it. Esc to stop.':tool?`Placing ${PT[tool].n}: click to place, R rotate, F flip, Esc to cancel.`:'Pick a part to place it. Use Remove (E) or right-click to delete a part. Only parts the ball touches score.';
+  document.querySelectorAll('#lvls .btn').forEach((b,i)=>b.classList.toggle('on',i===lv+1))}
+function load(i){if(!levelOpen(i)){toast('Locked: beat level '+i+' first.');snd(200,.15,'sawtooth',.08,-60);return}lv=i;store[i].length=0;parts=store[i];$('gt').textContent=LV[i].t;$('lname').textContent=LV[i].n;reset()}
 function reset(){mode='edit';$('msg').hidden=true;build();sync()}
-function run(){if(mode!=='edit')reset();Body.setVelocity(ball,{x:1.8,y:0});mode='run'}
-function pick(k){tool=tool===k?null:k;ang=tool?PT[tool].a:0;sync()}
-Object.entries(PT).forEach(([k,v])=>{const b=document.createElement('button');b.className='tool';b.dataset.k=k;b.innerHTML=`<i>${v.i}</i>${v.n}`;b.onclick=()=>pick(k);$('pal').appendChild(b)});
-LV.forEach((l,i)=>{const b=document.createElement('button');b.className='btn';b.textContent='L'+(i+1);b.onclick=()=>load(i);$('lvls').appendChild(b)});
+function run(){if(mode!=='edit')reset();Body.setVelocity(ball,{x:3.5,y:0});mode='run';seq([392,523],100)}
+function pick(k){if(!unlocked(k)){const i=UNL.indexOf(k);$('hint').textContent=`Locked! Reach player level ${i+1} (${RANKS[i][0]} total score) to unlock the ${PT[k].n}.`;snd(200,.15,'sawtooth',.08,-60);return}snd(440,.05,'triangle',.08);tool=tool===k?null:k;ang=tool?PT[tool].a:0;sync()}
+UNL.map(k=>[k,PT[k]]).forEach(([k,v],ix)=>{const r=document.createElement('div');r.className='row';const b=document.createElement('button');b.className='tool';b.dataset.k=k;b.innerHTML=`<i>${v.i}</i><span class="nm">${v.n}</span><span class="kb">${ix+1}</span>`;b.onclick=()=>pick(k);
+  const q=document.createElement('button');q.className='q';q.textContent='?';q.title='How does the '+v.n+' work?';q.setAttribute('aria-label','How the '+v.n+' works');q.onclick=()=>openHelp(k);r.append(b,q);$('pal').appendChild(r)});
+{const b=document.createElement('button');b.className='tool';b.dataset.k='erase';b.innerHTML='<i>\u2716</i><span class="nm">Remove</span><span class="kb">E</span>';b.onclick=()=>pick('erase');$('pal').appendChild(b)}
+const mk=(t,ti,f)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.title=ti;b.onclick=f;$('lvls').appendChild(b);return b};
+mk('\u25C0','Previous level ([)',()=>nav(-1));LV.forEach((l,i)=>{mk('L'+(i+1),l.n,()=>{if(i!==lv)load(i)}).dataset.i=i});mk('\u25B6','Next level (])',()=>nav(1));
+function nav(d){const n=lv+d;if(n>=0&&n<DL)load(n)}
 $('run').onclick=run;$('rst').onclick=reset;$('again').onclick=reset;$('next').onclick=()=>load(lv+1);
 $('clr').onclick=()=>{parts.length=0;reset()};
 $('rot').onclick=()=>ang=(ang+STEP)%TAU;$('flip').onclick=()=>ang=(ang+Math.PI)%TAU;
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
 const snap=v=>Math.round(v/G)*G;
-function remove(m){let bi=-1,bd=50;parts.forEach((p,i)=>{const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<bd){bd=d;bi=i}});if(bi>=0)parts.splice(bi,1)}
+function near(m){let bi=-1,bd=50;parts.forEach((p,i)=>{const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<bd){bd=d;bi=i}});return bi}
+function remove(m){let bi=-1,bd=50;parts.forEach((p,i)=>{const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<bd){bd=d;bi=i}});if(bi>=0){parts.splice(bi,1);snd(300,.1,'sawtooth',.08,-150)}}
 cv.onpointermove=e=>mouse=pos(e);cv.onpointerleave=()=>mouse=null;
 cv.onpointerdown=e=>{if(e.button!==0)return;const m=mouse=pos(e);if(mode==='run')reset();if(mode!=='edit')return;
-  if(tool)parts.push({type:tool,x:snap(m.x),y:snap(m.y),a:ang});else remove(m);build();sync()};
+  if(tool==='erase')remove(m);else if(tool){parts.push({type:tool,x:snap(m.x),y:snap(m.y),a:ang});snd(520,.08,'square',.08,200)}build();sync()};
 cv.oncontextmenu=e=>{e.preventDefault();if(mode==='run')reset();if(mode==='edit'){remove(pos(e));build();sync()}};
-onkeydown=e=>{const k=e.key.toLowerCase();
+onkeydown=e=>{const k=e.key.toLowerCase();if(demo){if(k==='escape')closeHelp();return}if(!$('pre').hidden){if(k==='escape')$('pre').hidden=true;return}if(k==='r'||k==='f')snd(700,.04,'square',.05);
+  if(k.length===1&&k>='1'&&k<='6')pick(UNL[+k-1]);else if(k==='x')reset();else if(k==='delete'){parts.length=0;reset()}else if(k==='m')$('mute').click();else if(k==='s')savePreset();else if(k==='p')openPres();else if(k==='e')pick('erase');else if(k==='[')nav(-1);else if(k===']')nav(1);
   if(k==='r')ang=(ang+(e.shiftKey?-STEP:STEP)+TAU)%TAU;else if(k==='f')ang=(ang+Math.PI)%TAU;
   else if(k==='escape'){tool=null;sync()}else if(k===' '){e.preventDefault();run()}};
 
@@ -167,7 +221,7 @@ const bg=document.createElement('canvas');bg.width=W;bg.height=H;
 function drawCup(x,y,hw,h,col){cx.fillStyle=col;cx.beginPath();cx.moveTo(x-hw-4,y-h);cx.lineTo(x+hw+4,y-h);cx.lineTo(x+hw,y);cx.lineTo(x-hw,y);cx.fill();
   cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(x-hw-6,y-h-3,hw*2+12,6);cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=2;cx.strokeRect(x-hw,y-h*.5,hw*2,1)}
 function drawObj(o){const p=o.p,b=o.b;cx.save();
-  const bp=b?b.position:(p.type==='motor'?{x:p.x+o.d[0]*31,y:p.y+o.d[1]*31}:p),ba=b?b.angle:p.a;
+  const bp=b?b.position:(p.type==='motor'?{x:p.x+o.d[0]*31,y:p.y+o.d[1]*31}:p.type==='elevator'?{x:p.x,y:p.y+5}:p),ba=b?b.angle:p.a;
   if(p.type==='ramp'){cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle='#8996a8';cx.fillRect(-60,-6,120,12);
     for(let i=0;i<10;i++){cx.fillStyle=i%2?'#1e232b':'#e7b928';cx.fillRect(-60+i*12,-6,12,4)}}
   else if(p.type==='conveyor'){cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle='#2b3544';cx.fillRect(-65,-6,130,12);
@@ -175,7 +229,7 @@ function drawObj(o){const p=o.p,b=o.b;cx.save();
     cx.fillStyle='#4b586b';[-60,60].forEach(x=>{cx.beginPath();cx.arc(x,0,7,0,7);cx.fill()})}
   else if(p.type==='elevator'){cx.fillStyle='#46515f';cx.fillRect(p.x-39,p.y-158,5,166);cx.fillRect(p.x+34,p.y-158,5,166);
     const d=Math.cos(p.a)>=0?1:-1,ay=p.y-172;cx.fillStyle='#ffd23f';cx.beginPath();cx.moveTo(p.x+d*14,ay);cx.lineTo(p.x-d*8,ay-8);cx.lineTo(p.x-d*8,ay+8);cx.fill();
-    cx.translate(bp.x,bp.y);cx.rotate(ba);cx.fillStyle='#c4ceda';cx.fillRect(-35,-5,70,10);cx.fillStyle='#e7b928';for(let i=1;i<7;i+=2)cx.fillRect(-35+i*10,-5,10,3)}
+    cx.translate(bp.x,bp.y);cx.rotate(ba);cx.fillStyle='#c4ceda';cx.beginPath();cx.moveTo(-45,5);cx.lineTo(-35,-5);cx.lineTo(35,-5);cx.lineTo(45,5);cx.fill();cx.fillStyle='#e7b928';for(let i=1;i<7;i+=2)cx.fillRect(-35+i*10,-5,10,3)}
   else if(p.type==='gear'){cx.translate(bp.x,bp.y);const gd=Math.cos(p.a)>=0?1:-1,ge=gd>0?-.7:-2.4,gs=gd>0?-2.4:-.7;
     cx.strokeStyle='#ffd23f';cx.fillStyle='#ffd23f';cx.lineWidth=4;cx.beginPath();cx.arc(0,0,46,gs,ge,gd<0);cx.stroke();
     cx.save();cx.translate(46*Math.cos(ge),46*Math.sin(ge));cx.rotate(ge+(gd>0?Math.PI:0));cx.beginPath();cx.moveTo(0,-10);cx.lineTo(-8,6);cx.lineTo(8,6);cx.fill();cx.restore();cx.rotate(ba);cx.fillStyle='#8c9aae';for(let i=0;i<12;i++){cx.save();cx.rotate(i*Math.PI/6);cx.fillRect(28,-4,7,8);cx.restore()}
@@ -183,7 +237,7 @@ function drawObj(o){const p=o.p,b=o.b;cx.save();
     for(let k=0;k<3;k++){cx.save();cx.rotate(k*Math.PI/3);cx.fillStyle='#a9b6c8';cx.fillRect(-28,-2,56,4);cx.restore()}
     cx.fillStyle='#d3dbe6';cx.beginPath();cx.arc(0,0,8,0,7);cx.fill()}
   else if(p.type==='lever'){cx.fillStyle='#55657a';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-16,p.y+34);cx.lineTo(p.x+16,p.y+34);cx.fill();
-    cx.translate(bp.x,bp.y);cx.rotate(ba);cx.fillStyle='#7a8798';cx.fillRect(-65,-5,130,10);cx.fillStyle='#e23b3b';cx.beginPath();cx.arc(-60,-9,6,0,7);cx.fill();
+    cx.translate(bp.x,bp.y);cx.rotate(ba);cx.fillStyle='#7a8798';cx.fillRect(-65,-5,130,10);
     cx.fillStyle='#d3dbe6';cx.beginPath();cx.arc(0,0,5,0,7);cx.fill()}
   else if(p.type==='motor'){cx.translate(p.x,p.y);cx.rotate(p.a);const d=Math.hypot(bp.x-p.x,bp.y-p.y);
     cx.fillStyle='#2d6fb7';cx.fillRect(-22,-18,36,36);cx.fillStyle='#ffd23f';cx.fillRect(-16,-4,16,8);
@@ -194,12 +248,56 @@ function draw(){cx.drawImage(bg,0,0);
   LV[lv].ter.forEach(([x,y,w,h])=>{cx.fillStyle='#3b4658';cx.fillRect(x,y,w,h);cx.fillStyle='#667790';cx.fillRect(x,y,w,5);cx.strokeStyle='rgba(0,0,0,.3)';cx.lineWidth=1;cx.strokeRect(x+.5,y+.5,w-1,h-1)});
   const [gx,gy]=LV[lv].g;drawCup(gx,gy,32,42,'#2f9bff');
   cx.fillStyle='#ffd23f';cx.font='13px "Russo One",Impact,sans-serif';cx.textAlign='center';const bob=Math.sin(performance.now()/300)*3;cx.fillText('GOAL \u25BC',gx,gy-54+bob);
-  objs.forEach(o=>{drawObj(o);if(o.hit){cx.fillStyle='#4be08a';cx.font='13px "Russo One",sans-serif';cx.textAlign='center';cx.fillText('+'+PT[o.p.type].p,o.p.x,o.p.y-26)}});
+  objs.forEach(o=>{drawObj(o);if(o.hit&&!o.p.pre&&mode!=='demo'){cx.fillStyle='#4be08a';cx.font='13px "Russo One",sans-serif';cx.textAlign='center';cx.fillText('+'+PT[o.p.type].p,o.p.x,o.p.y-26)}});
+  if(mode==='edit'&&tool==='erase'&&mouse){const i=near(mouse);if(i>=0){cx.strokeStyle='#ff6b6b';cx.lineWidth=3;cx.beginPath();cx.arc(parts[i].x,parts[i].y,34,0,7);cx.stroke()}}
   if(mode==='edit'&&tool&&mouse){const p={type:tool,x:snap(mouse.x),y:snap(mouse.y),a:ang};cx.globalAlpha=.55;drawObj({p,d:[Math.cos(ang),Math.sin(ang)]});cx.globalAlpha=1}
   const bx=ball.position.x,by=ball.position.y,rg=cx.createRadialGradient(bx-4,by-4,2,bx,by,R);rg.addColorStop(0,'#fff');rg.addColorStop(1,'#c9d2de');
-  cx.fillStyle=rg;cx.beginPath();cx.arc(bx,by,R,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=1.5;cx.stroke()}
+  if(trail.length>1){for(let i=0;i<trail.length;i++){const f=i/trail.length;cx.globalAlpha=f*.5;cx.fillStyle='#fff';cx.beginPath();cx.arc(trail[i].x,trail[i].y,R*f,0,7);cx.fill()}cx.globalAlpha=1}
+  if(mode==='edit'){const tt=performance.now()/200;cx.strokeStyle='#fff';cx.lineWidth=3;cx.lineCap='round';for(let k=0;k<3;k++){const yy=by-7+k*7,len=28-k*6+Math.sin(tt+k)*4;cx.globalAlpha=.6-k*.13;cx.beginPath();cx.moveTo(bx-R-6,yy);cx.lineTo(bx-R-6-len,yy);cx.stroke()}cx.globalAlpha=1;cx.lineCap='butt'}
+  cx.fillStyle=rg;cx.beginPath();cx.arc(bx,by,R,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=1.5;cx.stroke();
+  if(mode==='edit'){const ab=Math.sin(performance.now()/250)*4;cx.strokeStyle='#ffd23f';cx.fillStyle='#ffd23f';cx.lineWidth=4;cx.beginPath();cx.moveTo(bx-14+ab,by-30);cx.lineTo(bx+12+ab,by-30);cx.stroke();cx.beginPath();cx.moveTo(bx+24+ab,by-30);cx.lineTo(bx+10+ab,by-38);cx.lineTo(bx+10+ab,by-22);cx.fill()}}
 function frame(ts){const dt=Math.min(50,ts-last);last=ts;
-  if(mode==='run'){acc+=dt;while(acc>=1000/60&&mode==='run'){Engine.update(eng,1000/60);acc-=1000/60;check()}}
+  if(mode==='run'){acc+=dt;while(acc>=1000/60&&mode==='run'){Engine.update(eng,1000/60);acc-=1000/60;check();trail.push({x:ball.position.x,y:ball.position.y});if(trail.length>24)trail.shift()}}
   if(mode==='run')sync();draw();requestAnimationFrame(frame)}
-load(0);requestAnimationFrame(t=>{last=t;frame(t)});
+// ---------- how-it-works popups: a live mini-simulation of each part ----------
+const dcx=$('dc').getContext('2d'),DL=LV.length,FL=[0,480,960,60];
+let demo=null,savedLv=0,dl=0,da=0;
+const DEMO={
+ ramp:{d:'A fixed slope. Chain ramps together to guide the ball. R rotates it.',b:[190,130],ter:[],parts:[{type:'ramp',x:240,y:190,a:.35},{type:'ramp',x:390,y:300,a:.35},{type:'ramp',x:540,y:410,a:.35}]},
+ gear:{d:'Spins nonstop and bats the ball away. The yellow arrow shows the spin direction. F flips it.',b:[390,90],ter:[],parts:[{type:'gear',x:400,y:380,a:0}]},
+ lever:{d:'A seesaw. The weight of the ball tips it, and the ball rolls off the low end.',b:[450,120],ter:[],parts:[{type:'lever',x:400,y:380,a:0}]},
+ conveyor:{d:'A belt that carries the ball along. F flips its direction.',b:[345,200],ter:[],parts:[{type:'conveyor',x:400,y:380,a:0}]},
+ motor:{d:'A piston that punches the ball every 1.4 seconds. R rotates its aim.',b:[385,468],ter:[[860,380,100,100]],parts:[{type:'motor',x:300,y:468,a:0}]},
+ elevator:{d:'Waits for the ball, lifts it, then tips it toward the yellow arrow. Place it at floor level so the ball can roll on. F flips the tip side.',b:[310,468],kick:2.2,len:10,ter:[[480,330,300,150]],parts:[{type:'elevator',x:440,y:480,a:0}]}};
+function startDemo(){const D=DEMO[demo];LV[DL]={n:'',t:'',b:D.b,ter:[FL,...D.ter],g:[-300,-300]};lv=DL;parts=D.parts.map(p=>({...p}));mode='demo';build();if(D.kick)Body.setVelocity(ball,{x:D.kick,y:0})}
+function openHelp(k){demo=k;savedLv=lv;$('ht').textContent=PT[k].n;$('hd').textContent=DEMO[k].d;$('help').hidden=false;da=0;dl=performance.now();startDemo();requestAnimationFrame(demoFrame)}
+function closeHelp(){demo=null;$('help').hidden=true;lv=savedLv;parts=store[lv];reset()}
+function demoFrame(ts){if(!demo)return;da+=Math.min(50,ts-dl);dl=ts;
+  while(da>=1000/60){da-=1000/60;Engine.update(eng,1000/60);trail.push({x:ball.position.x,y:ball.position.y});if(trail.length>24)trail.shift();if(T>(DEMO[demo].len||6)||ball.position.y>H+40||ball.position.x>W+40){startDemo();break}}
+  cx=dcx;draw();cx=mcx;requestAnimationFrame(demoFrame)}
+// ---------- presets (saved layouts, stored in this browser) ----------
+let pres={};try{pres=JSON.parse(localStorage.getItem('ovr_pre')||'{}')}catch(e){}
+const storePres=()=>{try{localStorage.setItem('ovr_pre',JSON.stringify(pres))}catch(e){}};
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
+function savePreset(){if(!parts.length){toast('Nothing to save yet. Place some parts first.');return}
+  const arr=pres[lv]=pres[lv]||[],id=arr.reduce((m,x)=>Math.max(m,x.id),0)+1;
+  arr.push({id,name:'Preset '+id,t:Date.now(),parts:parts.map(({type,x,y,a})=>({type,x,y,a}))});storePres();snd(660,.12,'sine',.12,300);toast(`Saved "Preset ${id}" for ${LV[lv].n}`)}
+function openPres(){renderPres();$('pre').hidden=false}
+function loadPreset(i,p){if(!levelOpen(i)){toast('That level is still locked.');return}$('pre').hidden=true;load(i);p.parts.forEach(q=>parts.push({...q,pre:true}));reset();toast(`Loaded "${p.name}". Preset parts do not earn points.`)}
+function renderPres(){const L=$('plist');L.textContent='';let any=false;
+  LV.slice(0,DL).forEach((l,i)=>{const arr=pres[i]||[];if(!arr.length)return;any=true;
+    const h=document.createElement('div');h.className='ph';h.textContent=l.n;L.appendChild(h);
+    arr.forEach(p=>{const r=document.createElement('div'),s=document.createElement('span'),lb=document.createElement('button'),db=document.createElement('button');
+      r.className='pr';s.textContent=`${p.name} - ${p.parts.length} parts - ${new Date(p.t).toLocaleDateString()}`;
+      lb.className=db.className='btn';lb.textContent='Load';lb.disabled=!levelOpen(i);lb.title=lb.disabled?'Beat the earlier levels to unlock this one':'';db.textContent='Delete';
+      lb.onclick=()=>loadPreset(i,p);db.onclick=()=>{pres[i]=arr.filter(x=>x!==p);storePres();renderPres()};
+      r.append(s,lb,db);L.appendChild(r)})});
+  if(!any)L.textContent='No presets saved yet. Build something you like, then press Save preset (S).'}
+$('save').onclick=savePreset;$('pbtn').onclick=openPres;$('pclose').onclick=()=>{$('pre').hidden=true};$('pre').onclick=e=>{if(e.target.id==='pre')$('pre').hidden=true};
+$('hclose').onclick=closeHelp;$('help').onclick=e=>{if(e.target.id==='help')closeHelp()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Sound: off (M)':'Sound: on (M)'};
+let rrArm=0;$('rr').onclick=()=>{if(!rrArm){rrArm=1;$('rr').textContent='Click again to confirm';setTimeout(()=>{rrArm=0;$('rr').textContent='Reset progress'},3000);return}
+  rrArm=0;$('rr').textContent='Reset progress';best={};try{localStorage.removeItem('ovr_best')}catch(e){}
+  store.forEach(a=>{for(let i=a.length-1;i>=0;i--)if(!unlocked(a[i].type))a.splice(i,1)});if(tool&&!unlocked(tool))tool=null;renderRank();load(0)};
+renderRank();load(0);requestAnimationFrame(t=>{last=t;frame(t)});
 </script></body></html>
